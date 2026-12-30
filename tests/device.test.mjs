@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {recommendDevice,readDeviceSpecs,SIMD_PROBE} from '../docs/device.mjs';
+const supported={wasm:true,simd:true,worker:true};
+test('Large RAM, storage and CPU recommend larger model',()=>assert.equal(recommendDevice({...supported,ramGB:8,storageGB:2,cores:8,availableRamGB:3}).model,'quality'));
+test('Basic specs recommend lightweight',()=>assert.equal(recommendDevice({...supported,ramGB:4,storageGB:0.9,cores:4}).model,'light'));
+test('Low storage declines to recommend a download',()=>assert.equal(recommendDevice({...supported,ramGB:8,cores:8,storageGB:0.2}).model,null));
+test('Unknown browser specs conservative, unsupported runtime rejected',()=>{assert.equal(recommendDevice(supported).model,'light');assert.equal(recommendDevice({...supported,simd:false}).model,null)});
+test('Native low-memory warning overrides larger device specs',()=>assert.equal(recommendDevice({...supported,ramGB:8,storageGB:2,cores:8,lowMemory:true}).level,'caution'));
+test('Native device specs are read locally by bridge',async()=>{const s=await readDeviceSpecs({nav:{hardwareConcurrency:2},wasm:WebAssembly,worker:class Worker{},native:{deviceSpec:()=>JSON.stringify({ramBytes:8*1024**3,availableRamBytes:3*1024**3,storageBytes:2*1024**3,cores:8,sdk:35,lowMemory:false})}});assert.equal(s.ramGB,8);assert.equal(s.storageGB,2);assert.equal(s.source,'Android device');assert.ok(WebAssembly.validate(SIMD_PROBE));assert.equal(recommendDevice(s).model,'quality')});
+test('Browser storage quota is labelled as estimate and absent RAM remains unknown',async()=>{const s=await readDeviceSpecs({nav:{hardwareConcurrency:4,storage:{estimate:async()=>({quota:2*1024**3,usage:1024**3})}},wasm:WebAssembly,worker:class Worker{},native:null});assert.equal(s.storageGB,1);assert.equal(s.ramGB,null);assert.equal(s.source,'browser estimate');assert.equal(recommendDevice(s).model,'light')});

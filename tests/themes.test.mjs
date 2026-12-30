@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {THEMES,normalizeTheme,displayTheme} from '../docs/themes.mjs';
+import fs from 'node:fs';
+test('All eight distinct appearance choices have names and palettes',()=>{assert.equal(THEMES.length,8);assert.equal(new Set(THEMES.map(t=>t.id)).size,8);for(const t of THEMES){assert.equal(normalizeTheme(t.id),t.id);assert.equal(t.swatches.length,3);assert.ok(t.swatches.every(c=>/^#[a-f0-9]{6}$/i.test(c)));}});
+test('Invalid stored themes fall back safely; system follows device',()=>{assert.equal(normalizeTheme('invalid'),'light');assert.equal(normalizeTheme(null),'light');assert.equal(displayTheme('system',true),'dark');assert.equal(displayTheme('system',false),'light');assert.equal(displayTheme('sunset',true),'sunset')});
+test('All appearance choices are backed by CSS and have offline module',()=>{const css=fs.readFileSync(new URL('../docs/style.css',import.meta.url),'utf8');for(const t of THEMES.filter(t=>t.id!=='system'))assert.ok(css.includes('data-theme='+t.id),t.id);const sw=fs.readFileSync(new URL('../docs/sw.js',import.meta.url),'utf8');assert.ok(sw.includes('./themes.mjs'))});

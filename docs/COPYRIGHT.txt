@@ -1,0 +1,4 @@
+VL YourGPT — Copyright (c) 2026 Vaibhav Lande.
+Original project source: GNU General Public License v3.0 only.
+Third-party models and runtime software retain their independent licenses.
+AI-assisted development; no claim of authorship of third-party model weights.

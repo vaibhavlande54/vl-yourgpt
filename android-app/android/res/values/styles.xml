@@ -1,0 +1,1 @@
+<resources><style name="ChatTheme" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:windowLightStatusBar">false</item><item name="android:statusBarColor">#2459A6</item><item name="android:navigationBarColor">#2459A6</item><item name="android:windowActionModeOverlay">true</item></style></resources>

@@ -1,0 +1,4 @@
+# Android APK
+VL YourGPT v1.0.4 beta, package com.localai.chat, Android 8+ (API 26), recent Android System WebView required. Model downloads are optional, explicit and stored in app-private files. SHA-256 and byte size are validated for both pinned ONNX weights. Cache-only mode forbids network model download. The vendor web runtime is bundled. Actual phone inference was not verified; memory pressure can interrupt model execution. Export goes through Android's document picker. No contacts, camera, storage or location permission is requested.
+
+The Android wrapper uses the same app UI, themes, core and runtime as docs/; web/ contains only platform-specific overlays. To recreate web assets: run `python3 android-app/prepare.py` before building. Set ANDROID_JAR, ANDROID_BUILD_TOOLS, LOCALAI_KEYSTORE, LOCALAI_PASSFILE, optionally ECJ_JAR, then run android-app/android/build.sh. Owner's private release key is never shared or committed.

@@ -1,0 +1,3 @@
+VL YourGPT — Copyright (c) 2026 Vaibhav Lande.
+Private educational review build. Public release and its final license require owner approval.
+Independent model, Transformers.js, Jinja and ONNX Runtime licenses remain intact.

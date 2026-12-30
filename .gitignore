@@ -1,0 +1,9 @@
+node_modules/
+.model-cache/
+__pycache__/
+.env*
+*.keystore
+*.p12
+*.jks
+password
+android-app/web/vendor/

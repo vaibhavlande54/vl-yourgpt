@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {calculate} from '../docs/calculator.mjs';
+test('Operator precedence, parentheses and unicode operators',()=>{assert.equal(calculate('100+200*3'),700);assert.equal(calculate('(100+200)/3'),100);assert.equal(calculate('3×4−2'),10);assert.equal(calculate('2^3^2'),512);assert.equal(calculate('-2^2'),-4);assert.equal(calculate('2^-2'),.25)});
+test('Validates and rejects code, division by zero and nonfinite',()=>{for(const s of ['alert(1)','1/0','1e500','(1+2','2^1000','1++','foo.bar','1;2'])assert.throws(()=>calculate(s))});

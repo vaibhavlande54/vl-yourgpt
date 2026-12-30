@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "VL YourGPT"
+type: software
+authors:
+  - family-names: Lande
+    given-names: Vaibhav
+version: 1.0.4
+date-released: 2026-12-30
+license: GPL-3.0-only
+repository-code: "https://github.com/vaibhavlande54/vl-yourgpt"
+url: "https://vaibhavlande54.github.io/vl-yourgpt/"

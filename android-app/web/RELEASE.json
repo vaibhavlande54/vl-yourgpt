@@ -1,0 +1,40 @@
+{
+  "name": "VL YourGPT",
+  "version": "1.0.4",
+  "releaseDate": "2026-12-30",
+  "status": "Android beta",
+  "projectCreatorAndOwner": "Vaibhav Lande",
+  "developmentAttribution": "AI-assisted implementation",
+  "copyright": "Copyright (c) 2026 Vaibhav Lande for original project material; third-party rights retained.",
+  "releaseScope": "On-device AI chat UI, inference integration, deterministic arithmetic, cache management, tests and documentation.",
+  "testEvidence": "TEST-EVIDENCE.txt",
+  "changelog": "CHANGELOG.txt",
+  "fileIntegrity": "SHA256SUMS.txt",
+  "tests": {
+    "automatedGroupsPassed": 14,
+    "appearanceOptionsBrowserVerified": 8,
+    "browserGeneration": "both models executed",
+    "offlineCacheOnly": "not verified; test failed due missing cache",
+    "physicalAndroid": "not tested"
+  },
+  "models": [
+    {
+      "name": "SmolLM2-135M-Instruct",
+      "source": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "quantizedFile": "onnx/model_quantized.onnx",
+      "bytes": 137147981,
+      "sha256": "ecc1a19eece6494e2963cf74f78ace35916e8d0b803168ddd41db00979f18e39"
+    },
+    {
+      "name": "SmolLM2-360M-Instruct",
+      "source": "onnx-community/SmolLM2-360M-Instruct-ONNX",
+      "revision": "fe7c7db4c8921c9e3fa1c65cfd296fb3b1b1a8f9",
+      "quantizedFile": "onnx/model_quantized.onnx",
+      "bytes": 363115149,
+      "sha256": "5ee6c8dc6791050d8779687a16c8167643a234e00ea41e06a92e05f88003dbb3"
+    }
+  ],
+  "notice": "SHA-256 fingerprints establish file integrity, not registration or exclusive authorship. Third-party model and runtime licenses are separate.",
+  "androidDeviceInference": "not verified"
+}
